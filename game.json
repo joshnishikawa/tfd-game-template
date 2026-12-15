@@ -1,0 +1,50 @@
+{
+  "id": "my-game",
+  "name": "My Game",
+  "description": "Short one-line description shown on the lobby catalog card.",
+  "playerCounts": [2],
+  "minPlayers": 2,
+  "maxPlayers": 2,
+  "version": "1.0.0",
+  "status": "inactive",
+  "author": "Your Name / Studio",
+  "icon": "bi-dice-5",
+  "toolbar": {
+    "logo": {
+      "src": "images/logo.svg",
+      "alt": "My Game"
+    },
+    "manual": {
+      "label": "Rules",
+      "url": "rules.html",
+      "modal": true
+    },
+    "zoom": {
+      "min": 0.5,
+      "max": 2,
+      "default": 1
+    },
+    "audio": true,
+    "language": true,
+    "saveLoad": true,
+    "newGame": true,
+    "links": []
+  },
+  "tags": [
+    "strategy",
+    "tabletop"
+  ],
+  "modes": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "description": "Default ruleset.",
+      "isDefault": true
+    },
+    {
+      "id": "quick",
+      "name": "Quick",
+      "description": "Shorter variant passed via setupData.mode."
+    }
+  ]
+}

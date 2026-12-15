@@ -1,0 +1,101 @@
+/* ==========================================================================
+   GAME MODULE TEMPLATE STYLESHEET
+   Loaded strictly inside the game's isolated Shadow DOM.
+   Prefix all classes (e.g. .mg-*) to keep styles clean and readable.
+   ========================================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #0b0e14;
+}
+
+/* Scrollable Board / Zoom Rule:
+   Never lock the root to `height: 100%; overflow: hidden;` when zoom is enabled.
+   Use `min-height: 100%; height: auto; flex: 1 0 auto; overflow: visible;` so the
+   lobby's scrollable `.game-mount-root` lets players scroll at any zoom level. */
+.mg-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  width: 100%;
+  min-height: 100%;
+  height: auto;
+  flex: 1 0 auto;
+  overflow: visible;
+  padding: 1.5rem 1rem;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #f1f5f9;
+}
+
+.mg-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  transition: transform 0.15s ease;
+}
+
+.mg-status {
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.mg-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  min-width: 280px;
+}
+
+.mg-scores {
+  display: flex;
+  gap: 1rem;
+}
+
+.mg-score-card {
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  background: #0d1117;
+  border: 1px solid #30363d;
+}
+
+.mg-action-btn {
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  border: 1px solid #f59e0b;
+  background: #f59e0b;
+  color: #0b0e14;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mg-action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Arrange Components visual selection */
+.mg-arrange-active .mg-arrange-spot {
+  cursor: pointer;
+  outline: 1.5px dashed rgba(245, 158, 11, 0.45);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.mg-arrange-spot.mg-arrange-selected {
+  outline: 2px solid #f59e0b !important;
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.35);
+}

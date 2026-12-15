@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48" role="img" aria-label="My Game">
+  <rect x="4" y="4" width="40" height="40" rx="8" fill="#18181d" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="24" cy="24" r="10" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+  <circle cx="24" cy="24" r="3" fill="#f59e0b"/>
+  <text x="54" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="800" letter-spacing="1" fill="#f8fafc">MY GAME</text>
+</svg>
