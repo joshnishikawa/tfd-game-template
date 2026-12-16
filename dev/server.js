@@ -17,7 +17,7 @@ const send = require('koa-send');
 
 const GAME_ROOT = path.resolve(__dirname, '..');
 const DEV_ROOT = __dirname;
-const PORT = parseInt(process.env.PORT, 10) || 4002;
+const PORT = parseInt(process.env.PORT, 10) || 4000;
 
 function loadManifest() {
   const manifestPath = path.join(GAME_ROOT, 'game.json');

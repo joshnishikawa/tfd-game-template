@@ -19,13 +19,18 @@ The lobby and local dev harness run on **Node.js** (`boardgame.io` + Koa). Befor
 
 ## Quick Start (For Game Developers)
 
-### 1. Fork / Use This Template & Set Your Game ID
-1. Click **Use this template** (or **Fork**) on [`joshnishikawa/tfd-game-template`](https://github.com/joshnishikawa/tfd-game-template) and clone your new repository locally.
-2. Choose a unique lowercase slug (`lowercase-alphanumeric-hyphens`, e.g. `my-game`) and update it in three places:
+### 1. Create Your Repo from This Template & Set Your Game ID
+1. Choose a unique lowercase slug (`lowercase-alphanumeric-hyphens`, e.g. `my-game`) for your `<game-id>`.
+2. Click **Use this template → Create a new repository** on [`joshnishikawa/tfd-game-template`](https://github.com/joshnishikawa/tfd-game-template), name the new repository `<game-id>`, and clone your new repo locally:
+   ```bash
+   git clone https://github.com/<your-username>/<game-id>.git
+   cd <game-id>
+   ```
+3. Update your `<game-id>` in three places:
    - `game.json` → `"id": "my-game"`
    - `game.js` → `name: 'my-game'`
    - `client.js` → `const GAME_ID = 'my-game';`
-3. Set `"status": "active"` in `game.json`. *(The template ships with `"status": "inactive"` so it isn't loaded accidentally on the live server.)*
+4. Set `"status": "active"` in `game.json`. *(The template ships with `"status": "inactive"` so it isn't loaded accidentally on the live server.)*
 
 ### 2. Develop & Test Locally
 1. Install dev dependencies and start the built-in local harness:
@@ -33,7 +38,7 @@ The lobby and local dev harness run on **Node.js** (`boardgame.io` + Koa). Befor
    npm install
    npm run dev   # auto-restarts on game.js / game.json changes (or: npm start)
    ```
-2. Open `http://localhost:4002` in your browser.
+2. Open `http://localhost:4000` in your browser.
 3. Use the top **LOCAL DEV** bar to test every configuration:
    - **Player Counts & Modes / Options:** Populated directly from your `game.json` (`playerCounts`, `modes`, or `options`). Pick a combination and click **New Match**.
    - **Multi-Player Seats & Spectator:** Click any **Player 1 / Player 2 / … / Spectator** button to switch seats in place, or click the **pop-out icon** (`↗`) next to a seat to open it in a separate regular browser tab (no Incognito windows required).
@@ -127,7 +132,6 @@ Relative paths in `game.json` (like `"images/logo.svg"` or `"rules.html"`) are r
   "audio": true,
   "language": true,
   "saveLoad": true,
-  "newGame": true,
   "links": []
 }
 ```
@@ -138,7 +142,6 @@ Relative paths in `game.json` (like `"images/logo.svg"` or `"rules.html"`) are r
 - `audio` (alias `volume`): Opt-in (`false` by default). Shows the toolbar volume slider & mute button.
 - `language`: Opt-in (`false` by default). Shows the `EN` / `日本語` / `ES` selector.
 - `saveLoad`: Opt-in (`false` by default). Enables the shared **Save / Load Game State** modal in the admin gear menu (paired with `saveLoad` handlers in `client.js`).
-- `newGame`: Opt-in (`false` by default). Shows a **New Game** button in the toolbar wired to direct rematch.
 - `links`: Extra toolbar links/buttons: `{ label, icon?, url?, title? }`.
 
 ---

@@ -268,7 +268,7 @@ window.GameModules = window.GameModules || {};
     function syncToolbar() {
       if (!toolbar || typeof toolbar.configure !== 'function') return;
       toolbar.configure({
-        // logo, manual, audio, language, newGame are inherited automatically from game.json
+        // logo, manual, audio, language are inherited automatically from game.json
         links: [
           {
             label: t('resetView'),

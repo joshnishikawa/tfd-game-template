@@ -27,7 +27,6 @@
     "audio": true,
     "language": true,
     "saveLoad": true,
-    "newGame": true,
     "links": []
   },
   "tags": [

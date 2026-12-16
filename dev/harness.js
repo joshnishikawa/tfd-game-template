@@ -365,14 +365,9 @@
       zoomSlot.classList.add('hidden');
     }
 
-    // Audio, Language, New Game
+    // Audio, Language
     el('matchToolbarAudio')?.classList.toggle('hidden', !Boolean(cfg.audio || cfg.volume));
     el('matchToolbarLang')?.classList.toggle('hidden', !Boolean(cfg.language));
-    const ngBtn = el('matchToolbarNewGame');
-    if (ngBtn) {
-      ngBtn.classList.toggle('hidden', !Boolean(cfg.newGame));
-      ngBtn.onclick = () => createAndMountNewMatch();
-    }
 
     // Admin Gear DevTools
     const devSlot = el('matchToolbarDevTools');
@@ -393,6 +388,19 @@
         label: activeSaveLoad.label || 'Save / Load State',
         icon: 'bi-floppy',
         onClick: () => openSaveLoadModal(),
+      });
+    }
+    const matchIdStr = currentMountRoot && activeSession && activeSession.matchID ? String(activeSession.matchID) : '';
+    if (matchIdStr) {
+      items.push({
+        label: `#${matchIdStr}`,
+        icon: 'bi-clipboard',
+        title: 'Copy Match ID',
+        divider: items.length > 0,
+        onClick: () => {
+          navigator.clipboard?.writeText(matchIdStr).catch(() => {});
+          window.showToast(`Copied match ID #${matchIdStr}`, 'success');
+        },
       });
     }
     if (isAdmin && items.length) {
@@ -474,9 +482,9 @@
     if (window.GameModules && manifest && window.GameModules[manifest.id] && typeof window.GameModules[manifest.id].unmountClient === 'function') {
       try { window.GameModules[manifest.id].unmountClient(); } catch (e) {}
     }
+    currentMountRoot = null;
     matchToolbar.reset();
     window.setMatchGameOver(false);
-    currentMountRoot = null;
   }
 
   function resolveAsset(p) {
@@ -562,18 +570,7 @@
       audio: Boolean(tb.audio || tb.volume),
       language: Boolean(tb.language),
       saveLoad: Boolean(tb.saveLoad),
-      newGame: Boolean(tb.newGame),
     });
-
-    const codePill = el('matchCodePill');
-    if (codePill) {
-      codePill.textContent = `#${activeSession.matchID}`;
-      codePill.classList.remove('hidden');
-      codePill.onclick = () => {
-        navigator.clipboard?.writeText(activeSession.matchID).catch(() => {});
-        window.showToast(`Copied #${activeSession.matchID}`, 'success');
-      };
-    }
 
     await loadClientScript(manifest.id);
 
@@ -681,7 +678,6 @@
     el('btnPlayAgain').onclick = () => createAndMountNewMatch();
     el('btnBackLobby').onclick = () => {
       unmountCurrentGame();
-      el('matchCodePill')?.classList.add('hidden');
       el('boardMountContainer').innerHTML = `
         <div class="dev-empty-state">
           <i class="bi bi-controller"></i>

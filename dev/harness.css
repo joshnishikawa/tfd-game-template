@@ -174,17 +174,6 @@ html, body {
 }
 .match-toolbar-logo-img { height: 34px; width: auto; display: block; }
 
-.match-code-pill {
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  background: #0d1117;
-  border: 1px solid var(--dev-border);
-  color: var(--dev-muted);
-  font-family: monospace;
-  font-size: 12px;
-  cursor: pointer;
-}
-
 .match-toolbar-zoom-pill {
   display: inline-flex;
   align-items: center;
