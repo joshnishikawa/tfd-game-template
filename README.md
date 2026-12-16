@@ -5,13 +5,19 @@ This repository (`tfd-game-template`) is a standalone starter kit for building a
 For a live, playable reference game that exercises every lobby feature, see [`tic-tac-toe` in the `tfd-lobby` repository](https://github.com/joshnishikawa/tfd-lobby/tree/main/game_modules/tic-tac-toe).
 
 > **WARNING — DO NOT EDIT `dev/`**
-> The `dev/` folder is a local test harness that simulates the production `tfd-lobby` shell so you can build and test without cloning `tfd-lobby`. **The production lobby ignores `dev/` completely.** Do **not** modify files inside `dev/` or depend on anything custom in `dev/` — doing so can break compatibility when your game is deployed to the live lobby.
+> The `dev/` folder is a local test harness that simulates the production shell so you can build and test a game locally that will work the same on the production lobby. **The production lobby ignores `dev/` completely.** Do **not** modify files inside `dev/` or depend on anything custom in `dev/` — doing so can break compatibility when your game is deployed to the live lobby.
+
+---
+
+## Prerequisites
+
+The lobby and local dev harness run on **Node.js** (`boardgame.io` + Koa). Before starting, make sure you have:
+- **[Node.js](https://nodejs.org/) v18 or newer** (includes `npm` and the built-in `--watch` flag used by `npm run dev`)
+- **[Git](https://git-scm.com/)** and a GitHub account
 
 ---
 
 ## Quick Start (For Game Developers)
-
-You do **not** need access to the production server, and you do **not** need to clone `tfd-lobby` locally.
 
 ### 1. Fork / Use This Template & Set Your Game ID
 1. Click **Use this template** (or **Fork**) on [`joshnishikawa/tfd-game-template`](https://github.com/joshnishikawa/tfd-game-template) and clone your new repository locally.
@@ -21,7 +27,7 @@ You do **not** need access to the production server, and you do **not** need to 
    - `client.js` → `const GAME_ID = 'my-game';`
 3. Set `"status": "active"` in `game.json`. *(The template ships with `"status": "inactive"` so it isn't loaded accidentally on the live server.)*
 
-### 2. Develop & Test Locally (Zero Lobby Clone Required)
+### 2. Develop & Test Locally
 1. Install dev dependencies and start the built-in local harness:
    ```bash
    npm install
@@ -50,35 +56,9 @@ Once your game is ready for review on the live lobby:
 
 ---
 
-## Lobby Administrator Onboarding Reference
-
-To onboard a developer's repo onto the server (kept private until approved):
-
-```bash
-git clone https://github.com/<dev>/<game-repo>.git game_modules/<game-id>
-```
-
-Add an entry to `tfd-lobby/games.config.json` (see [`games.config.example.json`](https://github.com/joshnishikawa/tfd-lobby/blob/main/games.config.example.json)):
-
-```json
-{
-  "<game-id>": {
-    "enabled": false,
-    "webhookSecret": "<random-hmac-secret>",
-    "branch": "main"
-  }
-}
-```
-
-- Keep `"enabled": false` while testing — only admins see the game in the catalog (with an **Admin Only** badge).
-- Flip `"enabled": true` when you are ready to make the game public.
-- Inspect recent webhook deliveries (admin-only) at `GET /api/webhooks/games/<game-id>/logs`.
-
----
-
 ## Directory Structure & Self-Contained Rule
 
-Every game module **must be 100% self-contained** inside `game_modules/<game-id>/`. Never put game assets in the lobby's `public/` folder.
+Every game module **must be 100% self-contained** inside `game_modules/<game-id>/`.
 
 ```
 <your-game-repo>/
@@ -314,7 +294,6 @@ toolbar.configure({
 
 - [ ] `id` matches across folder name, `game.json`, `game.js`, and `client.js`
 - [ ] `"status": "active"` in `game.json`
-- [ ] All assets live inside `game_modules/<game-id>/` (nothing in `public/`)
 - [ ] All DOM queries scoped to `container` (no `document.getElementById`)
 - [ ] `unmountClient()` cleans up sockets, timers, `window` listeners, and `AudioContext`
 - [ ] Root container stays scrollable at 200% zoom (`min-height: 100%; height: auto; overflow: visible`)
