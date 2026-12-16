@@ -2,7 +2,7 @@
 
 This repository (`tfd-game-template`) is a standalone starter kit for building a self-contained game module for **The Flying Dutchmen Lobby ([`tfd-lobby`](https://github.com/joshnishikawa/tfd-lobby))**.
 
-For a live, playable reference game that exercises every lobby feature, see [`tic-tac-toe` in the `tfd-lobby` repository](https://github.com/joshnishikawa/tfd-lobby/tree/main/game_modules/tic-tac-toe).
+For a live, playable reference game that exercises every lobby feature, see [`tic-tac-toe`](https://lobby.theflyingdutchmen.games/).
 
 > **WARNING — DO NOT EDIT `dev/`**
 > The `dev/` folder is a local test harness that simulates the production shell so you can build and test a game locally that will work the same on the production lobby. **The production lobby ignores `dev/` completely.** Do **not** modify files inside `dev/` or depend on anything custom in `dev/` — doing so can break compatibility when your game is deployed to the live lobby.
